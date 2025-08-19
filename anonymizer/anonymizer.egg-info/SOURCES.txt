@@ -1,0 +1,11 @@
+README.md
+setup.py
+anonymizer/__init__.py
+anonymizer/anonymizer.py
+anonymizer.egg-info/PKG-INFO
+anonymizer.egg-info/SOURCES.txt
+anonymizer.egg-info/dependency_links.txt
+anonymizer.egg-info/requires.txt
+anonymizer.egg-info/top_level.txt
+tests/__init__.py
+tests/test_anonymizer.py
