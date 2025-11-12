@@ -1,4 +1,6 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.responses import Response
+from weasyprint import HTML
 
 from . import crud, schemas
 
@@ -26,3 +28,13 @@ def read_client(client_id: int):
 @app.get("/")
 def read_root():
     return {"message": "Hello from Hand On API"}
+
+@app.post("/convert/html-to-pdf/")
+async def convert_html_to_pdf(file: UploadFile = File(...)):
+    if file.content_type != "text/html":
+        raise HTTPException(status_code=400, detail="Invalid file type. Please upload an HTML file.")
+
+    html_content = await file.read()
+    pdf = HTML(string=html_content.decode("utf-8")).write_pdf()
+
+    return Response(content=pdf, media_type="application/pdf", headers={"Content-Disposition": "attachment; filename=converted.pdf"})
